@@ -1,0 +1,41 @@
+SkyCourier – Anexo: Diário de Desenvolvimento (rascunho)
+Sistemas Multimédia · ESTG – IPVC · 2026-2027 · Autor: Ulysse Eric Marrocos Cancela · N.º 33135
+Rascunho baseado apenas no que aconteceu nesta conversa. Os campos entre [colchetes] devem ser preenchidos com datas, tempos e trabalho reais do autor. Não foram inventadas sessões nem datas.
+Sessão 1 – 27/11/2026
+Objetivo: Gerar a estrutura base do projeto a partir do relatório preliminar e do enunciado.
+Atividades realizadas:
+• Usei o Claude (Anthropic) para gerar a estrutura do repositório: index.html, package.json, cenas (BootScene, MenuScene, GameScene, HUDScene, GameOverScene), classes (Drone, Obstacle, WindZone, ChargingStation, WaypointManager) e utilitários (SaveManager, Sfx, levels).
+• O código gerado inclui 2 níveis, geração aleatória de posições com distância mínima, piloto automático por waypoints com compensação de vento, bateria, pontuação, localStorage e sons gerados com WebAudio.
+• [Descrever o que fiz eu: ler o código, alterar valores, etc.]
+Problemas: [os encontrados ao ler/correr o código]
+Soluções: [...]
+Decisões: Gráficos e sons gerados por código em vez de ficheiros externos. [Acrescentar a decisão sobre gráficos originais, se for o caso.]
+Sessão 2 – 02/12/2026
+Objetivo: Executar o jogo no Apache/XAMPP.
+Atividades realizadas: Abri o projeto em localhost/SM/skycourier-phaser/.
+Problemas: Ecrã em branco. A consola indicava que o módulo /src/main.js foi bloqueado por tipo MIME text/html.
+Solução: O index.html usava um caminho absoluto e import ... from 'phaser', que só funcionam com o servidor do Vite. Passei a carregar o Phaser por <script> (CDN), usei caminhos relativos (./src/main.js) e removi os import Phaser. Assim corre sem npm.
+Decisões: Manter o Vite como opção de desenvolvimento e o XAMPP como forma principal de execução.
+Sessão 3 – 05/12/2026
+Objetivo: Corrigir o erro ao iniciar uma missão.
+Problemas: Ao clicar em "Jogar": TypeError: can't access property "between", R is null em GameScene.js:25.
+Abordagem tentada: Verifiquei a linha indicada, onde const R = Phaser.Math.RND estava no topo do ficheiro.
+Solução: No Phaser 4, Phaser.Math.RND só é inicializado quando o jogo arranca, por isso era null no momento do carregamento do módulo. Passei a obter Phaser.Math.RND dentro de create() e spot().
+Decisões: Nunca guardar objetos do Phaser em constantes de módulo, usá-los só depois do arranque do jogo.
+Sessões seguintes – [datas reais]
+Preencher com o que foi feito de facto, por exemplo:
+• Testes e ajuste do equilíbrio (consumo de bateria, intensidade do vento, número de obstáculos) e valores alterados.
+• Criação do repositório Git e dos commits (indicar o URL).
+• Gravação do vídeo demonstrativo de ~20 s.
+• Escrita do relatório final.
+Declaração de utilização de IA
+Campo
+Conteúdo
+Ferramenta
+Claude (Anthropic), via claude.ai
+Finalidade
+Geração do código-base do jogo, depuração de erros de execução, adaptação para XAMPP
+Resultado utilizado
+Estrutura completa do projeto e as correções das Sessões 2 e 3
+Alterações/decisões do estudante
+Parâmetros alterados, leitura e compreensão do código, testes, etc.
